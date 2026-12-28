@@ -1,14 +1,22 @@
+/* ==========================================
+   CONFIGURATION GENERALE
+========================================== */
+
+:root {
+    --couleur-principale: #2563EB;
+    --couleur-principale-hover: #1D4ED8;
+    --couleur-sidebar: #10243A;
+    --couleur-sidebar-secondaire: #172F49;
+    --couleur-fond: #F5F7FB;
+    --couleur-titre: #10243A;
+    --couleur-texte: #475569;
+    --couleur-texte-secondaire: #64748B;
+    --couleur-bordure: #E2E8F0;
+}
 
 .stApp {
-    background-color: #F5F7FB;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #10243A;
-}
-
-[data-testid="stSidebar"] * {
-    color: #F8FAFC;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
 }
 
 .block-container {
@@ -17,53 +25,343 @@
     padding-bottom: 3rem;
 }
 
-.tena-eyebrow {
+/* BARRE LATERALE */
+
+[data-testid="stSidebar"] {
+    background-color: var(--couleur-sidebar);
+    border-right: 1px solid #1E3652;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.5rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
+    color: #CBD5E1;
+}
+
+/* NAVIGATION */
+
+[data-testid="stSidebarNav"] {
+    padding: 0.6rem 0.8rem;
+}
+
+[data-testid="stSidebarNav"] a {
+    border-radius: 9px;
+    margin: 5px 0;
+    padding: 0.65rem 0.85rem;
+    transition: background-color 0.2s ease;
+}
+
+[data-testid="stSidebarNav"] a span {
+    color: #CBD5E1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+[data-testid="stSidebarNav"] a:hover {
+    background-color: var(--couleur-sidebar-secondaire);
+}
+
+[data-testid="stSidebarNav"] a:hover span {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+    background-color: var(--couleur-principale);
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] span {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+[data-testid="stSidebarNav"] div[role="group"] > div {
+    color: #94A3B8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 1rem 0.5rem 0.4rem;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #29415B;
+}
+
+/* ==========================================
+   ACCUEIL — EN-TETE
+========================================== */
+
+.accueil-entete {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 30px;
+}
+
+.accueil-surtitre {
     color: #2563EB;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
+    margin-bottom: 12px;
 }
 
-.tena-hero {
-    background: white;
-    border: 1px solid #E2E8F0;
-    border-radius: 18px;
-    padding: 2rem;
-}
-
-.tena-hero h1 {
+.accueil-entete h1 {
     color: #10243A;
-    font-size: 2.35rem;
-    margin: 0.5rem 0;
+    font-size: 2.2rem;
+    font-weight: 750;
+    margin: 0 0 12px 0;
+    line-height: 1.25;
 }
 
-.tena-hero p {
-    color: #475569;
-    font-size: 1.02rem;
+.accueil-entete p {
+    color: #64748B;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 750px;
 }
 
-.tena-card {
-    background: white;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 1.2rem;
-    min-height: 145px;
+
+/* ==========================================
+   ACCUEIL — TITRES DE SECTION
+========================================== */
+
+.accueil-section-entete {
+    margin: 12px 0 20px 0;
 }
 
-.tena-card h3 {
+.accueil-section-entete h2 {
     color: #10243A;
-    font-size: 1.05rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
 }
 
-.tena-card p {
+.accueil-section-entete p {
     color: #64748B;
     font-size: 0.9rem;
+    margin: 0;
 }
 
-.tena-note {
+
+/* ==========================================
+   ACCUEIL — CARTES
+========================================== */
+
+.accueil-carte {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 225px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accueil-carte:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 5px 18px rgba(15, 35, 60, 0.06);
+}
+
+.accueil-icone {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.icone-bleue {
+    color: #2563EB;
     background: #EFF6FF;
+}
+
+.icone-violette {
+    color: #7C3AED;
+    background: #F5F3FF;
+}
+
+.icone-verte {
+    color: #059669;
+    background: #ECFDF5;
+}
+
+.accueil-carte h3 {
+    color: #10243A;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 10px 0;
+}
+
+.accueil-carte p {
+    color: #64748B;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.accueil-carte-pied {
+    color: #2563EB;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+
+/* ==========================================
+   ACCUEIL — BLOC D'ACTION
+========================================== */
+
+.accueil-action {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.accueil-action h3 {
+    color: #10243A;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 7px 0;
+}
+
+.accueil-action p {
+    color: #64748B;
+    font-size: 0.88rem;
+    margin: 0;
+}
+
+
+/* Bouton d'accès à l'analyse */
+
+[data-testid="stPageLink"] a {
+    background: #2563EB;
+    border: 1px solid #2563EB;
+    border-radius: 9px;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 10px 18px;
+    transition: background-color 0.2s ease;
+}
+
+[data-testid="stPageLink"] a:hover {
+    background: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+
+/* ==========================================
+   ACCUEIL — AVERTISSEMENT
+========================================== */
+
+.accueil-avertissement {
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
     border-left: 4px solid #2563EB;
-    border-radius: 8px;
-    padding: 1rem;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 18px;
+}
+
+.accueil-avertissement-titre {
+    color: #1E40AF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.accueil-avertissement p {
     color: #1E3A8A;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin: 0;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+    .accueil-entete {
+        padding: 25px 22px;
+    }
+
+    .accueil-entete h1 {
+        font-size: 1.7rem;
+    }
+
+    .accueil-carte {
+        min-height: 190px;
+    }
+}
+
+
+/* ==========================================
+   ACCUEIL — MODE SOMBRE
+========================================== */
+
+@media (prefers-color-scheme: dark) {
+    .accueil-entete,
+    .accueil-carte,
+    .accueil-action {
+        background: #262522 !important;
+        border-color: #45433E !important;
+    }
+
+    .accueil-entete h1,
+    .accueil-carte h3,
+    .accueil-action h3 {
+        color: #F1F5F9 !important;
+    }
+
+    .accueil-entete p,
+    .accueil-carte p,
+    .accueil-action p {
+        color: #CBD5E1 !important;
+    }
+
+    .accueil-avertissement {
+        background: #292F3D !important;
+        border-color: #3B4B65 !important;
+    }
+
+    .accueil-avertissement-titre {
+        color: #BFDBFE !important;
+    }
+
+    .accueil-avertissement p {
+        color: #DBEAFE !important;
+    }
+
+    .icone-bleue {
+        background: #1E3A8A !important;
+        color: #BFDBFE !important;
+    }
+
+    .icone-violette {
+        background: #4C1D95 !important;
+        color: #DDD6FE !important;
+    }
+
+    .icone-verte {
+        background: #064E3B !important;
+        color: #A7F3D0 !important;
+    }
 }
