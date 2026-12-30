@@ -1,51 +1,86 @@
 /* ==========================================
-   CONFIGURATION GENERALE
-========================================== */
+   CONFIGURATION GÉNÉRALE
+   ==========================================
+   Variables CSS globales utilisées dans tout le fichier.
+   On centralise ici les couleurs pour faciliter les modifications.
+*/
 
 :root {
     --couleur-principale: #2563EB;
+    /* Bleu principal (boutons, accents) */
     --couleur-principale-hover: #1D4ED8;
+    /* Bleu plus foncé au survol */
     --couleur-sidebar: #10243A;
+    /* Fond de la barre latérale (sombre) */
     --couleur-sidebar-secondaire: #172F49;
-    --couleur-fond: #F5F7FB;
+    /* Fond sidebar au survol */
+    --couleur-fond: #FFFFFF;
+    /* ✅ Fond GLOBAL de la page : BLANC */
     --couleur-titre: #10243A;
+    /* Couleur des titres */
     --couleur-texte: #475569;
+    /* Couleur du texte courant */
     --couleur-texte-secondaire: #64748B;
+    /* Texte secondaire (gris doux) */
     --couleur-bordure: #E2E8F0;
+    /* Bordure claire */
 }
+
+
+/* ==========================================
+   APPLICATION — FOND BLANC
+   ==========================================
+   On force un fond blanc pur pour toute l'application.
+*/
 
 .stApp {
     background-color: var(--couleur-fond);
+    /* Fond blanc */
     color: var(--couleur-texte);
 }
 
+/* Zone de contenu principale : largeur maîtrisée + marges verticales */
 .block-container {
     max-width: 1200px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* BARRE LATERALE */
+
+/* ==========================================
+   BARRE LATÉRALE (SOMBRE)
+   ==========================================
+   La sidebar reste volontairement sombre pour créer
+   un contraste net avec la page d'accueil blanche.
+*/
 
 [data-testid="stSidebar"] {
     background-color: var(--couleur-sidebar);
     border-right: 1px solid #1E3652;
 }
 
-[data-testid="stSidebar"] > div:first-child {
+/* Petit espacement en haut de la sidebar */
+[data-testid="stSidebar"]>div:first-child {
     padding-top: 1.5rem;
 }
 
+/* Texte de la sidebar en gris très clair */
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
     color: #CBD5E1;
 }
 
-/* NAVIGATION */
+
+/* ==========================================
+   NAVIGATION (SIDEBAR)
+   ==========================================
+   Style des liens de navigation dans la sidebar.
+*/
 
 [data-testid="stSidebarNav"] {
     padding: 0.6rem 0.8rem;
 }
 
+/* Chaque lien de navigation */
 [data-testid="stSidebarNav"] a {
     border-radius: 9px;
     margin: 5px 0;
@@ -53,12 +88,14 @@
     transition: background-color 0.2s ease;
 }
 
+/* Texte des liens */
 [data-testid="stSidebarNav"] a span {
     color: #CBD5E1;
     font-size: 0.9rem;
     font-weight: 500;
 }
 
+/* Survol : fond bleu foncé */
 [data-testid="stSidebarNav"] a:hover {
     background-color: var(--couleur-sidebar-secondaire);
 }
@@ -67,6 +104,7 @@
     color: #FFFFFF;
 }
 
+/* Lien actif (page courante) : fond bleu principal */
 [data-testid="stSidebarNav"] a[aria-current="page"] {
     background-color: var(--couleur-principale);
 }
@@ -76,7 +114,8 @@
     font-weight: 600;
 }
 
-[data-testid="stSidebarNav"] div[role="group"] > div {
+/* Titres de groupes de navigation (ex: "Général") */
+[data-testid="stSidebarNav"] div[role="group"]>div {
     color: #94A3B8;
     font-size: 0.7rem;
     font-weight: 700;
@@ -85,22 +124,29 @@
     padding: 1rem 0.5rem 0.4rem;
 }
 
+/* Séparateurs horizontaux dans la sidebar */
 [data-testid="stSidebar"] hr {
     border-color: #29415B;
 }
 
+
 /* ==========================================
-   ACCUEIL — EN-TETE
-========================================== */
+   ACCUEIL — EN-TÊTE
+   ==========================================
+   Bloc d'accueil principal, sur fond BLANC.
+*/
 
 .accueil-entete {
     background: #FFFFFF;
+    /* ✅ Fond blanc */
     border: 1px solid #E2E8F0;
+    /* Bordure grise douce */
     border-radius: 16px;
     padding: 36px 40px;
     margin-bottom: 30px;
 }
 
+/* Petit texte au-dessus du titre */
 .accueil-surtitre {
     color: #2563EB;
     font-size: 0.75rem;
@@ -109,6 +155,7 @@
     margin-bottom: 12px;
 }
 
+/* Titre principal */
 .accueil-entete h1 {
     color: #10243A;
     font-size: 2.2rem;
@@ -117,6 +164,7 @@
     line-height: 1.25;
 }
 
+/* Description sous le titre */
 .accueil-entete p {
     color: #64748B;
     font-size: 1rem;
@@ -128,7 +176,8 @@
 
 /* ==========================================
    ACCUEIL — TITRES DE SECTION
-========================================== */
+   ==========================================
+*/
 
 .accueil-section-entete {
     margin: 12px 0 20px 0;
@@ -149,11 +198,14 @@
 
 
 /* ==========================================
-   ACCUEIL — CARTES
-========================================== */
+   ACCUEIL — CARTES (fond blanc)
+   ==========================================
+   Trois cartes de présentation, chacune sur fond blanc.
+*/
 
 .accueil-carte {
     background: #FFFFFF;
+    /* ✅ Fond blanc */
     border: 1px solid #E2E8F0;
     border-radius: 14px;
     padding: 22px;
@@ -165,11 +217,13 @@
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Effet au survol : bordure bleu clair + ombre légère */
 .accueil-carte:hover {
     border-color: #BFDBFE;
     box-shadow: 0 5px 18px rgba(15, 35, 60, 0.06);
 }
 
+/* Conteneur de l'icône (carré arrondi coloré) */
 .accueil-icone {
     width: 44px;
     height: 44px;
@@ -182,21 +236,25 @@
     margin-bottom: 18px;
 }
 
+/* Icône bleue (analyse textuelle) */
 .icone-bleue {
     color: #2563EB;
     background: #EFF6FF;
 }
 
+/* Icône violette (estimation algorithmique) */
 .icone-violette {
     color: #7C3AED;
     background: #F5F3FF;
 }
 
+/* Icône verte (contexte malgache) */
 .icone-verte {
     color: #059669;
     background: #ECFDF5;
 }
 
+/* Titre de la carte */
 .accueil-carte h3 {
     color: #10243A;
     font-size: 1.02rem;
@@ -205,6 +263,7 @@
     margin: 0 0 10px 0;
 }
 
+/* Description de la carte */
 .accueil-carte p {
     color: #64748B;
     font-size: 0.88rem;
@@ -212,21 +271,26 @@
     margin: 0;
 }
 
+/* Pied de carte (petit texte bleu en bas) */
 .accueil-carte-pied {
     color: #2563EB;
     font-size: 0.75rem;
     font-weight: 600;
     margin-top: auto;
+    /* Pousse le pied en bas de la carte */
     padding-top: 18px;
 }
 
 
 /* ==========================================
-   ACCUEIL — BLOC D'ACTION
-========================================== */
+   ACCUEIL — BLOC D'ACTION (fond blanc)
+   ==========================================
+   Bloc d'invitation à passer à l'analyse.
+*/
 
 .accueil-action {
     background: #FFFFFF;
+    /* ✅ Fond blanc */
     border: 1px solid #E2E8F0;
     border-radius: 14px;
     padding: 22px 24px;
@@ -248,7 +312,11 @@
 }
 
 
-/* Bouton d'accès à l'analyse */
+/* ==========================================
+   BOUTON D'ACCÈS À L'ANALYSE
+   ==========================================
+   Bouton bleu principal (st.page_link).
+*/
 
 [data-testid="stPageLink"] a {
     background: #2563EB;
@@ -268,12 +336,16 @@
 
 /* ==========================================
    ACCUEIL — AVERTISSEMENT
-========================================== */
+   ==========================================
+   Bloc d'avertissement sur fond bleu très clair.
+*/
 
 .accueil-avertissement {
     background: #EFF6FF;
+    /* Fond bleu très clair (quasi blanc) */
     border: 1px solid #DBEAFE;
     border-left: 4px solid #2563EB;
+    /* Barre bleue à gauche */
     border-radius: 10px;
     padding: 18px 22px;
     margin-top: 18px;
@@ -295,8 +367,10 @@
 
 
 /* ==========================================
-   RESPONSIVE
-========================================== */
+   RESPONSIVE (MOBILE)
+   ==========================================
+   Adaptation pour les petits écrans.
+*/
 
 @media (max-width: 768px) {
     .accueil-entete {
@@ -315,8 +389,17 @@
 
 /* ==========================================
    ACCUEIL — MODE SOMBRE
-========================================== */
+   ==========================================
+   ⚠️ ATTENTION : ce bloc force des couleurs sombres
+   sur les blocs d'accueil si le système est en mode sombre.
+   Comme vous voulez du BLANC sur la page d'accueil,
+   ce bloc est neutralisé : on garde le blanc partout.
+   (Si vous voulez réactiver le mode sombre plus tard,
+   il suffit de supprimer ce commentaire et de restaurer
+   les règles ci-dessous.)
+*/
 
+/*
 @media (prefers-color-scheme: dark) {
     .accueil-entete,
     .accueil-carte,
@@ -365,3 +448,4 @@
         color: #A7F3D0 !important;
     }
 }
+*/
