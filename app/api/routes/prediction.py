@@ -23,7 +23,7 @@ def predict(payload: PredictionRequest, request: Request) -> PredictionResponse:
     try:
         result = predictor.predict(payload.text)
     except (OSError, RuntimeError, ValueError) as error:
-        LOGGER.exception("Échec de l'inférence XLM-RoBERTa.")
+        LOGGER.exception("Échec de l'inférence.")
         raise HTTPException(
             status_code=500,
             detail="L'inférence a échoué.",

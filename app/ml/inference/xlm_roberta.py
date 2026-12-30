@@ -4,13 +4,8 @@ import math
 from pathlib import Path
 from typing import Any
 
+from app.ml.inference.common import DISCLAIMER, LABELS
 from app.ml.preprocessing.text import clean_text
-
-LABELS = ("PROBABLEMENT_FIABLE", "SUSPECT")
-DISCLAIMER = (
-    "Les résultats sont des estimations algorithmiques et ne constituent "
-    "pas une vérification factuelle."
-)
 
 
 class XLMRobertaPredictor:

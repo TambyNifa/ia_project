@@ -1,6 +1,7 @@
 """Tests des routes de santé et de prédiction FastAPI."""
 
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -138,3 +139,35 @@ def test_model_inference_can_be_disabled(
         assert client.get("/health").status_code == 200
         assert client.get("/ready").status_code == 503
         assert client.post("/predict", json={"text": "Test"}).status_code == 503
+
+
+def test_tfidf_backend_loads_configured_artifact(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    predictor = FakePredictor()
+    loaded: dict[str, object] = {}
+
+    def load_model(
+        cls: type,
+        checkpoint: object,
+        *,
+        model_version: str,
+    ) -> FakePredictor:
+        loaded["checkpoint"] = checkpoint
+        loaded["model_version"] = model_version
+        return predictor
+
+    monkeypatch.setattr(main.settings, "inference_backend", "tfidf")
+    monkeypatch.setattr(main.settings, "hf_model_repo_id", None)
+    monkeypatch.setattr(
+        main.TfidfPredictor,
+        "from_local",
+        classmethod(load_model),
+    )
+    with TestClient(main.app) as client:
+        assert loaded == {
+            "checkpoint": Path(main.settings.tfidf_model_path),
+            "model_version": main.settings.tfidf_model_version,
+        }
+        assert client.get("/ready").status_code == 200
+        assert client.post("/predict", json={"text": "Test"}).status_code == 200

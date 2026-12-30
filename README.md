@@ -43,8 +43,8 @@ Les variables de ports, d'adresse de bind et de chemin du modèle sont
 documentées dans [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Le déploiement Render (API et interface séparées) est décrit dans
-[docs/RENDER.md](docs/RENDER.md). Le plan Free désactive volontairement
-l'inférence en raison de sa limite mémoire.
+[docs/RENDER.md](docs/RENDER.md). Il utilise un pipeline TF-IDF compact entraîné
+sur X-FACT ; le checkpoint XLM-RoBERTa original reste inchangé.
 
 ## Structure
 

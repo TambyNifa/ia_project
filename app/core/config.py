@@ -1,5 +1,7 @@
 """Configuration centralisée de l'application."""
 
+from typing import Literal
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,6 +19,9 @@ class Settings(BaseSettings):
     xlm_roberta_model_version: str = "xlm_roberta_v1"
     xlm_roberta_max_length: int = 256
     enable_model_inference: bool = True
+    inference_backend: Literal["xlm_roberta", "tfidf"] = "xlm_roberta"
+    tfidf_model_path: str = "models/tena_ai_x_fact_v1.joblib"
+    tfidf_model_version: str = "x_fact_v1_tfidf"
     hf_model_repo_id: str | None = None
     hf_model_revision: str = "main"
     random_state: int = 42

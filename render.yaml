@@ -3,10 +3,7 @@ services:
     name: tena-ai-api
     runtime: python
     plan: free
-    buildCommand: >-
-      pip install --no-cache-dir
-      --index-url https://download.pytorch.org/whl/cpu torch
-      && pip install --no-cache-dir -r requirements-api.txt
+    buildCommand: pip install --no-cache-dir -r requirements-render-api.txt
     startCommand: uvicorn app.api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
@@ -15,11 +12,13 @@ services:
       - key: ENVIRONMENT
         value: production
       - key: ENABLE_MODEL_INFERENCE
-        value: "false"
-      - key: XLM_ROBERTA_MODEL_VERSION
-        value: xlm_roberta_v1
-      - key: XLM_ROBERTA_MAX_LENGTH
-        value: "256"
+        value: "true"
+      - key: INFERENCE_BACKEND
+        value: tfidf
+      - key: TFIDF_MODEL_PATH
+        value: models/tena_ai_x_fact_v1.joblib
+      - key: TFIDF_MODEL_VERSION
+        value: x_fact_v1_tfidf
       - key: HF_HOME
         value: /tmp/huggingface
       - key: HF_MODEL_REPO_ID
