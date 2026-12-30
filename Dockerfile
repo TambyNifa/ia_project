@@ -1,13 +1,17 @@
 FROM python:3.11-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    XLM_ROBERTA_MODEL_PATH=/models/best_model
+
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-api.txt .
+RUN python -m pip install --no-cache-dir \
+        --index-url https://download.pytorch.org/whl/cpu torch \
+    && python -m pip install --no-cache-dir -r requirements-api.txt
 
 COPY app ./app
-COPY frontend ./frontend
-COPY scripts ./scripts
 
 EXPOSE 8000
 

@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: tena-ai-api
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install --no-cache-dir
+      --index-url https://download.pytorch.org/whl/cpu torch
+      && pip install --no-cache-dir -r requirements-api.txt
+    startCommand: uvicorn app.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.18
+      - key: ENVIRONMENT
+        value: production
+      - key: ENABLE_MODEL_INFERENCE
+        value: "false"
+      - key: XLM_ROBERTA_MODEL_VERSION
+        value: xlm_roberta_v1
+      - key: XLM_ROBERTA_MAX_LENGTH
+        value: "256"
+      - key: HF_HOME
+        value: /tmp/huggingface
+      - key: HF_MODEL_REPO_ID
+        sync: false
+      - key: HF_MODEL_REVISION
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+
+  - type: web
+    name: tena-ai-frontend
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements-frontend.txt
+    startCommand: >-
+      streamlit run frontend/streamlit_app.py
+      --server.address 0.0.0.0
+      --server.port $PORT
+      --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.18
+      - key: API_BASE_URL
+        sync: false

@@ -13,6 +13,12 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./tena_ai.db"
     model_path: str = "models/tena_ai.joblib"
     model_metadata_path: str = "models/model_metadata.json"
+    xlm_roberta_model_path: str = "models/xlm_roberta/best_model"
+    xlm_roberta_model_version: str = "xlm_roberta_v1"
+    xlm_roberta_max_length: int = 256
+    enable_model_inference: bool = True
+    hf_model_repo_id: str | None = None
+    hf_model_revision: str = "main"
     random_state: int = 42
 
     model_config = SettingsConfigDict(

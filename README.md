@@ -15,6 +15,37 @@ uvicorn app.api.main:app --reload
 
 L'API est disponible sur `http://127.0.0.1:8000` et sa documentation sur `/docs`.
 
+## Docker (API et interface)
+
+Copiez d'abord le checkpoint XLM-RoBERTa déjà entraîné dans
+`models/xlm_roberta/best_model` (ou configurez `MODEL_HOST_PATH` dans `.env`).
+Le modèle est monté en lecture seule dans le conteneur API et n'est pas intégré
+à Git ni aux images Docker.
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+L'interface Streamlit est disponible sur `http://127.0.0.1:8501`. L'API est
+accessible localement sur `http://127.0.0.1:8000` et son état de disponibilité
+sur `/ready`. Le conteneur API reste non prêt tant que le checkpoint monté
+n'existe pas ou ne contient pas un modèle valide. L'interface démarre tout de
+même pour afficher explicitement les erreurs de l'API.
+
+Pour arrêter les services :
+
+```powershell
+docker compose down
+```
+
+Les variables de ports, d'adresse de bind et de chemin du modèle sont
+documentées dans [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Le déploiement Render (API et interface séparées) est décrit dans
+[docs/RENDER.md](docs/RENDER.md). Le plan Free désactive volontairement
+l'inférence en raison de sa limite mémoire.
+
 ## Structure
 
 - `app/api/` : application FastAPI et routes HTTP
