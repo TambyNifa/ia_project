@@ -1,24 +1,19 @@
-"""Valeurs de référence partagées par les pipelines TENA AI."""
+"""Point d'entrée de l'API FastAPI."""
 
-from enum import IntEnum, StrEnum
+from fastapi import FastAPI
 
+from app.api.routes.health import router as health_router
+from app.core.config import settings
 
-class Label(IntEnum):
-    """Labels internes utilisés pour l'entraînement."""
+# Initialisation de l'application FastAPI avec les métadonnées du projet
+app = FastAPI(
+    title=settings.app_name,
+    description=(
+        "API d'aide à l'analyse de la fiabilité d'informations. "
+        "Les résultats sont des estimations, pas des vérifications factuelles."
+    ),
+    version="0.1.0",
+)
 
-    PROBABLEMENT_FIABLE = 0
-    SUSPECT = 1
-    DIFFICILE_A_DETERMINER = 2
-
-
-class Language(StrEnum):
-    """Langues prises en charge par le dataset."""
-
-    FR = "fr"
-    MG = "mg"
-    MIXED = "mixed"
-    UNKNOWN = "unknown"
-
-
-VALID_LABELS = {label.name for label in Label}
-VALID_LANGUAGES = {language.value for language in Language}
+# Enregistrement du routeur de santé (permet de vérifier que l'API est active)
+app.include_router(health_router)
