@@ -35,9 +35,14 @@ calibrées.
 
 ## Préparation
 
-1. Poussez le dépôt du projet sur GitHub et connectez-le à Render.
-2. Dans Render, créez un **Blueprint** à partir de ce dépôt ; Render détectera
-   `render.yaml` et proposera les deux services.
+1. Poussez le dépôt du projet sur GitHub. Pour le déploiement actuel, le
+   Blueprint Render utilise le dépôt public
+   `https://github.com/TambyNifa/ia_project`, branche `modif`. Une URL de dépôt
+   public ne permet pas les déploiements automatiques : après chaque push,
+   lancez **Manual sync** depuis le Blueprint. Pour automatiser les prochains
+   déploiements, connectez à Render le compte GitHub ayant accès au dépôt.
+2. Lors de la création du Blueprint, sélectionnez le dépôt et la branche qui
+   contiennent `render.yaml` ; Render proposera les deux services.
 3. Pour `tena-ai-api`, configurez `HF_TOKEN` comme variable secrète avec un
    droit de lecture sur le dépôt privé
    `Toky66/tena-ai-xfact-tfidf-v1`. Le dépôt et sa révision sont déjà renseignés
@@ -46,7 +51,8 @@ calibrées.
    du service API (par exemple `https://tena-ai-api.onrender.com`). Les
    services Render Free ne peuvent pas recevoir de trafic privé interne ; le
    frontend appelle donc l'URL HTTPS du backend.
-5. Déclenchez le déploiement et vérifiez les journaux des deux services.
+5. Lancez **Manual sync** du Blueprint, puis vérifiez les journaux des deux
+   services et les routes de santé ci-dessous.
 
 Le code de l'API télécharge le snapshot demandé à partir du dépôt privé au
 démarrage lorsque `HF_MODEL_REPO_ID` est renseigné et
