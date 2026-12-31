@@ -22,9 +22,9 @@ services:
       - key: HF_HOME
         value: /tmp/huggingface
       - key: HF_MODEL_REPO_ID
-        sync: false
+        value: Toky66/tena-ai-xfact-tfidf-v1
       - key: HF_MODEL_REVISION
-        sync: false
+        value: 7c5d7e619a25b0eb73a3b6bff4d0269951f238fe
       - key: HF_TOKEN
         sync: false
 

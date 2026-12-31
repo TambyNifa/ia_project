@@ -1,6 +1,7 @@
 """Tests de résolution des sources du checkpoint."""
 
 import sys
+from hashlib import sha256
 from pathlib import Path
 from types import ModuleType
 
@@ -23,9 +24,10 @@ def test_resolve_checkpoint_uses_local_path_without_repository() -> None:
 
 
 def test_resolve_checkpoint_downloads_configured_hub_revision(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     calls: list[dict[str, object]] = []
+    monkeypatch.setenv("HF_HOME", str(tmp_path))
 
     def snapshot_download(**kwargs: object) -> str:
         calls.append(kwargs)
@@ -49,15 +51,19 @@ def test_resolve_checkpoint_downloads_configured_hub_revision(
             "repo_id": "owner/model",
             "revision": "abc123",
             "token": "hf-test-token",
+            "local_dir": tmp_path
+            / "tena-ai-snapshots"
+            / sha256(b"owner/model@abc123").hexdigest(),
         }
     ]
 
 
 def test_resolve_checkpoint_reports_hub_download_errors(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     hub_module = ModuleType("huggingface_hub")
     hub_module.__path__ = []  # type: ignore[attr-defined]
+    monkeypatch.setenv("HF_HOME", str(tmp_path))
 
     def fail_download(**kwargs: object) -> str:
         raise ConnectionError("private details")

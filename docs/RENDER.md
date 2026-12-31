@@ -38,10 +38,10 @@ calibrées.
 1. Poussez le dépôt du projet sur GitHub et connectez-le à Render.
 2. Dans Render, créez un **Blueprint** à partir de ce dépôt ; Render détectera
    `render.yaml` et proposera les deux services.
-3. Pour `tena-ai-api`, renseignez `HF_MODEL_REPO_ID` avec le nouvel identifiant
-   privé `owner/repo` et `HF_MODEL_REVISION` avec la révision qui contient le
-   pipeline TF-IDF. Ajoutez `HF_TOKEN` comme variable secrète avec un droit de
-   lecture sur ce dépôt.
+3. Pour `tena-ai-api`, configurez `HF_TOKEN` comme variable secrète avec un
+   droit de lecture sur le dépôt privé
+   `Toky66/tena-ai-xfact-tfidf-v1`. Le dépôt et sa révision sont déjà renseignés
+   dans `render.yaml`.
 4. Pour `tena-ai-frontend`, renseignez `API_BASE_URL` avec l'URL HTTPS publique
    du service API (par exemple `https://tena-ai-api.onrender.com`). Les
    services Render Free ne peuvent pas recevoir de trafic privé interne ; le
